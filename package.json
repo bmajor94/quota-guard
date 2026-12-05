@@ -17,15 +17,15 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/bmajor94/quota-guard.git"
+    "url": "git+https://github.com/bmajor94/quota-guard.git"
   },
   "homepage": "https://github.com/bmajor94/quota-guard#readme",
   "bugs": {
     "url": "https://github.com/bmajor94/quota-guard/issues"
   },
   "bin": {
-    "quota-guard": "./dist/cli.js",
-    "quota-guard-mcp": "./dist/cli.js"
+    "quota-guard": "dist/cli.js",
+    "quota-guard-mcp": "dist/cli.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
