@@ -1,0 +1,94 @@
+[
+  {
+    "provider": "claude",
+    "source": "oauth",
+    "windows": [
+      {
+        "label": "session",
+        "windowMinutes": 300,
+        "usedPercent": 95,
+        "remainingPercent": 5,
+        "resetsAt": "2026-12-06T20:00:00Z",
+        "resetDescription": "8:00 PM"
+      },
+      {
+        "label": "weekly",
+        "windowMinutes": 10080,
+        "usedPercent": 40,
+        "remainingPercent": 60,
+        "resetsAt": "2026-12-12T00:00:00Z",
+        "resetDescription": "Dec 12"
+      }
+    ],
+    "minRemainingPercent": 5,
+    "updatedAt": "2026-12-06T15:00:00Z",
+    "error": null
+  },
+  {
+    "provider": "codex",
+    "source": "oauth",
+    "windows": [
+      {
+        "label": "session",
+        "windowMinutes": 300,
+        "usedPercent": 0,
+        "remainingPercent": 100,
+        "resetsAt": "2026-12-06T21:00:00Z",
+        "resetDescription": "9:00 PM"
+      },
+      {
+        "label": "weekly",
+        "windowMinutes": 10080,
+        "usedPercent": 26,
+        "remainingPercent": 74,
+        "resetsAt": "2026-12-10T07:40:00Z",
+        "resetDescription": "Dec 10 at 4:40 PM"
+      }
+    ],
+    "minRemainingPercent": 74,
+    "updatedAt": "2026-12-06T15:00:00Z",
+    "error": null
+  },
+  {
+    "provider": "gemini",
+    "source": "oauth",
+    "windows": [
+      {
+        "label": "session",
+        "windowMinutes": 300,
+        "usedPercent": 82,
+        "remainingPercent": 18,
+        "resetsAt": "2026-12-06T22:00:00Z",
+        "resetDescription": "10:00 PM"
+      }
+    ],
+    "minRemainingPercent": 18,
+    "updatedAt": "2026-12-06T15:00:00Z",
+    "error": null
+  },
+  {
+    "provider": "antigravity",
+    "source": "auto",
+    "windows": [
+      {
+        "label": "session",
+        "windowMinutes": 300,
+        "usedPercent": 10,
+        "remainingPercent": 90,
+        "resetsAt": "2026-12-06T23:00:00Z",
+        "resetDescription": "11:00 PM"
+      }
+    ],
+    "minRemainingPercent": 90,
+    "updatedAt": "2026-12-06T15:00:00Z",
+    "error": null
+  },
+  {
+    "provider": "grok",
+    "source": "auto",
+    "windows": [],
+    "minRemainingPercent": null,
+    "updatedAt": null,
+    "error": "No available fetch strategy"
+  }
+]

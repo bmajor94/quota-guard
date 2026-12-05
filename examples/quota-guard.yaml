@@ -1,0 +1,50 @@
+# Example quota-guard policy config.
+# Copy to ./quota-guard.yaml and adjust thresholds/providers/tasks to taste.
+
+# Providers at or below this percent remaining are "frozen" (skipped for routing).
+threshold: 10
+
+# Providers at or below this percent (but above `threshold`) are "low" (warned, still usable).
+warnThreshold: 25
+
+# If true, a provider whose quota fetch errored is treated as unusable, like frozen.
+skipOnError: true
+
+providers:
+  - claude
+  - codex
+  - gemini
+  - antigravity
+  - grok
+
+tasks:
+  # Day-to-day coding: prefer Claude, fall back to Codex then Gemini, Grok as last resort.
+  coding:
+    primary: claude
+    fallback:
+      - codex
+      - gemini
+    emergency: grok
+
+  # Architecture/design work: Claude first, Gemini as fallback, Codex emergency.
+  architecture:
+    primary: claude
+    fallback:
+      - gemini
+    emergency: codex
+
+  # Code review: Codex first (good at diff review), Claude/Gemini fallback.
+  review:
+    primary: codex
+    fallback:
+      - claude
+      - gemini
+    emergency: grok
+
+  # Lightweight/quick tasks: cheapest providers first.
+  lightweight:
+    primary: gemini
+    fallback:
+      - antigravity
+      - grok
+    emergency: codex
