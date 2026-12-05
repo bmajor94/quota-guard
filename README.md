@@ -3,6 +3,8 @@
 [![CI](https://github.com/bmajor94/quota-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/bmajor94/quota-guard/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+![quota-guard demo](assets/demo.svg)
+
 **Never let a dead quota stall your AI coding agent.** `quota-guard` watches usage
 across Claude, Codex, Gemini, Antigravity, Grok (and anything else you plug in),
 flags providers that are about to run dry, and tells your supervisor agent which
@@ -40,7 +42,7 @@ source of truth for "who's healthy right now, and who do I call next?"
 
 `quota-guard` is a small CLI + [MCP](https://modelcontextprotocol.io) server that:
 
-- Polls provider quotas (via `codexbar` CLI or a mock fixture)
+- Polls provider quotas (via `codexbar` CLI, a native xAI/Grok adapter, or a mock fixture)
 - Classifies each provider as `ok`, `low`, `frozen`, or `error` against a YAML policy
 - Recommends the next agent for a task (`primary` → `fallback` → `emergency`)
 - Emits alerts/webhooks on state transitions (`ok → low → frozen → recovered`)
@@ -65,17 +67,21 @@ flowchart LR
 
 ## Quickstart
 
+The package is published as [`quota-guard-mcp`](https://www.npmjs.com/package/quota-guard-mcp)
+on npm (the plain `quota-guard` name was already taken). Installing it gives
+you **two** equivalent binaries: `quota-guard` and `quota-guard-mcp`.
+
 ```bash
-npm install -g quota-guard
+npm install -g quota-guard-mcp
 
 # Try it instantly with bundled mock data — no real provider needed
-npx quota-guard check --mock examples/mock-quotas.json
-npx quota-guard route coding --mock examples/mock-quotas.json
+npx quota-guard-mcp check --mock examples/mock-quotas.json
+npx quota-guard-mcp route coding --mock examples/mock-quotas.json
 
 # Write a starter policy file in the current directory
-npx quota-guard init
+npx quota-guard-mcp init
 
-# Live check against real codexbar data
+# Live check against real codexbar data (+ native xAI/Grok if XAI_API_KEY is set)
 quota-guard check --json
 quota-guard route coding
 quota-guard watch --interval 30 --webhook https://example.com/hooks/quota
@@ -135,7 +141,7 @@ so it's safe to pipe directly into any MCP client). It exposes:
   "mcpServers": {
     "quota-guard": {
       "command": "npx",
-      "args": ["quota-guard", "mcp"]
+      "args": ["quota-guard-mcp", "mcp"]
     }
   }
 }
@@ -150,7 +156,7 @@ Add to `.cursor/mcp.json`:
   "mcpServers": {
     "quota-guard": {
       "command": "npx",
-      "args": ["quota-guard", "mcp"]
+      "args": ["quota-guard-mcp", "mcp"]
     }
   }
 }
@@ -161,6 +167,23 @@ Add to `.cursor/mcp.json`:
 Point your agent's MCP server config at the same `npx quota-guard mcp` command
 (or a global install's `quota-guard mcp` binary) — stdio transport works
 identically across MCP-compliant clients.
+
+## Native xAI / Grok adapter
+
+Set `XAI_API_KEY` and `quota-guard` automatically layers a native Grok quota
+check on top of `codexbar`, no extra config needed:
+
+```bash
+export XAI_API_KEY=xai-...
+quota-guard check
+```
+
+It calls `GET https://api.x.ai/v1/models` and reads the standard
+`x-ratelimit-*` response headers to compute live request/token remaining
+percentages for `grok`. A `429` is reported as `frozen` (0% remaining); auth
+failures and network errors are reported as `error` without ever leaking the
+API key. If both `codexbar` and the native adapter report on `grok`, the
+`CompositeAdapter` prefers the successful, more specific result.
 
 ## Example `quota-guard.yaml`
 

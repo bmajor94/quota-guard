@@ -30,7 +30,7 @@ export async function startMcpServer(options: McpServerOptions = {}): Promise<vo
 
   const server = new McpServer({
     name: "quota-guard",
-    version: "0.1.0",
+    version: "0.2.0",
   });
 
   server.registerTool(

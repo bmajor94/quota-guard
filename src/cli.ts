@@ -12,7 +12,7 @@ const program = new Command();
 program
   .name("quota-guard")
   .description("Monitor AI coding agent/provider quotas and recommend fallback agents.")
-  .version("0.1.0");
+  .version("0.2.0");
 
 function printTable(evaluated: ProviderStatus[]): void {
   const headers = ["PROVIDER", "STATUS", "MIN REMAINING %", "SOURCE", "UPDATED AT"];
